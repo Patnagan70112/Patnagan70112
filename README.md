@@ -14,6 +14,12 @@
 
 <br />
 
+<img src="assets/heading-koi.svg" alt="My koi pond" width="330" />
+
+<img src="koi/koi.gif" alt="My koi, drawn from my GitHub activity" width="100%" />
+
+<br />
+
 <img src="assets/heading-toolbox.svg" alt="My little toolbox" width="330" />
 
 <img src="assets/heading-data.svg" alt="Data & machine learning" width="330" />
@@ -43,7 +49,3 @@
   <a href="#"><img src="https://cdn.simpleicons.org/figma/9DB44F" alt="figma" width="38" height="38"/></a>&nbsp;&nbsp;
   <a href="#"><img src="https://cdn.simpleicons.org/git/9DB44F" alt="git" width="38" height="38"/></a>&nbsp;&nbsp;
 </p>
-
-<img src="assets/heading-koi.svg" alt="My koi pond" width="330" />
-
-<img src="koi/koi.gif" alt="My koi, drawn from my GitHub activity" width="100%" />
