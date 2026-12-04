@@ -14,8 +14,6 @@
 
 <br />
 
-<img src="assets/heading-toolbox.svg" alt="My little toolbox" width="330" />
-
 <img src="assets/heading-data.svg" alt="Data & machine learning" width="330" />
 
 <p>
@@ -45,8 +43,6 @@
 </p>
 
 <br />
-
-<img src="assets/heading-koi.svg" alt="My koi pond" width="330" />
 
 <div align="center">
 <img src="koi/koi.gif" alt="My koi, drawn from my GitHub activity" width="256" />
