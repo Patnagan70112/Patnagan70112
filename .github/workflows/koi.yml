@@ -45,7 +45,7 @@ jobs:
           PY
 
       - name: Draw the koi
-        run: git-koi render snapshot.json --output-dir koi --body white
+        run: git-koi render snapshot.json --output-dir koi --body asagi
 
       - name: Commit the koi if it changed
         shell: bash
