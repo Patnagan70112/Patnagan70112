@@ -6,8 +6,8 @@
     <filter id="mist" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
     <pattern id="shoji" width="14" height="400" patternUnits="userSpaceOnUse"><rect width="1" height="400" fill="#B8B9A3" opacity=".10"/></pattern>
-    <linearGradient id="maskg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset=".27" stop-color="#fff"/><stop offset=".305" stop-color="#f0f0f0"/><stop offset=".35" stop-color="#d0d0d0"/><stop offset=".40" stop-color="#a2a2a2"/><stop offset=".45" stop-color="#6e6e6e"/><stop offset=".495" stop-color="#3c3c3c"/><stop offset=".53" stop-color="#181818"/><stop offset=".555" stop-color="#000"/></linearGradient>
-<mask id="sceneMask" color-interpolation="sRGB" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="400"><rect width="1200" height="400" fill="url(#maskg)"/></mask>
+    <filter id="mfe" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+<mask id="sceneMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="400"><path d="M-40,-40 L470,-40 Q745,200 470,440 L-40,440 Z" fill="#fff" filter="url(#mfe)"/></mask>
 <clipPath id="frame"><rect width="1200" height="400" rx="20"/></clipPath>
     <linearGradient id="pBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5A3B2"/><stop offset=".5" stop-color="#EAD5CE"/><stop offset="1" stop-color="#C9CDB9"/></linearGradient>
     <linearGradient id="pMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B8C4"/><stop offset=".45" stop-color="#F8E9E4"/><stop offset="1" stop-color="#EFEBDD"/></linearGradient>
