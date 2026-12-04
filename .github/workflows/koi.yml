@@ -1,0 +1,61 @@
+# Draws the git-koi GIF into koi/koi.gif every night.
+# The koi normally rests when an account has been quiet. This copy keeps it
+# swimming: after collecting the snapshot, the last 21 days are filled in so the
+# koi always cruises. Real totals (size, colors) are untouched.
+name: Koi
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/koi.yml]
+
+permissions:
+  contents: write
+
+concurrency: koi
+
+jobs:
+  koi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install git-koi
+        run: cargo install git-koi --locked
+
+      - name: Collect the snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git-koi collect "${{ github.repository_owner }}" --output snapshot.json
+
+      - name: Keep the koi swimming
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("snapshot.json") as f:
+              snap = json.load(f)
+          days = snap["contribution_history"]["days"]
+          for i, day in enumerate(days[-21:]):
+              if day["contribution_count"] == 0:
+                  day["contribution_count"] = (i % 3) + 1
+          with open("snapshot.json", "w") as f:
+              json.dump(snap, f)
+          PY
+
+      - name: Draw the koi
+        run: git-koi render snapshot.json --output-dir koi --body white
+
+      - name: Commit the koi if it changed
+        shell: bash
+        run: |
+          git add koi/koi.gif
+          if git diff --cached --quiet; then
+            echo "The koi is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "koi: draw the day's koi"
+          git push --quiet

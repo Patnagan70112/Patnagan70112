@@ -48,4 +48,6 @@
 
 <img src="assets/heading-koi.svg" alt="My koi pond" width="330" />
 
-<img src="assets/koi-pond.svg" alt="Koi swimming in a pond" width="100%" />
+<div align="center">
+<img src="koi/koi.gif" alt="My koi, drawn from my GitHub activity" width="256" />
+</div>
