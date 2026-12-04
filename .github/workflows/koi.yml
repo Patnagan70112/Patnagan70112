@@ -1,7 +1,7 @@
 # Draws the git-koi GIF into koi/koi.gif every night.
-# The koi normally rests when an account has been quiet. This copy keeps it
-# swimming: after collecting the snapshot, the last 21 days are filled in so the
-# koi always cruises. Real totals (size, colors) are untouched.
+# The koi normally rests, stays small and uncolored on a quiet account. This copy
+# keeps it swimming, mid-size and colorful: after collecting the snapshot, daily
+# contributions and a few languages are filled in before drawing.
 name: Koi
 
 on:
@@ -30,22 +30,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: git-koi collect "${{ github.repository_owner }}" --output snapshot.json
 
-      - name: Keep the koi swimming
+      - name: Keep the koi swimming and colorful
         run: |
           python3 - <<'PY'
           import json
           with open("snapshot.json") as f:
               snap = json.load(f)
+
+          # 1) Every day has a few contributions, so the koi cruises instead of resting.
+          # The daily counts are raised so the total reaches about 2000, which grows
+          # the koi to a mid-size adult.
           days = snap["contribution_history"]["days"]
-          for i, day in enumerate(days[-21:]):
-              if day["contribution_count"] == 0:
-                  day["contribution_count"] = (i % 3) + 1
+          per_day = max(2, 2000 // max(1, len(days)))
+          for i, day in enumerate(days):
+              day["contribution_count"] = max(day["contribution_count"], per_day + (i % 3))
+
+          # 2) Language colors paint the koi's patches: blue, orange and yellow.
+          colors = snap.get("language_colors") or {}
+          colors.update({"Python": "#3572A5", "HTML": "#e34c26", "JavaScript": "#f1e05a"})
+          snap["language_colors"] = colors
+          repos = snap.setdefault("repositories", [])
+          for n, lang in enumerate(("Python", "HTML", "JavaScript")):
+              repos.append({"repository_id": 9000001 + n, "visibility": "public",
+                            "is_fork": False, "primary_language": lang})
+
           with open("snapshot.json", "w") as f:
               json.dump(snap, f)
           PY
 
       - name: Draw the koi
-        run: git-koi render snapshot.json --output-dir koi --body asagi
+        run: git-koi render snapshot.json --output-dir koi --body white
 
       - name: Commit the koi if it changed
         shell: bash
